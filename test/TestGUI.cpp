@@ -35,7 +35,7 @@ SCENARIO("GUI creation") {
          }
 
       #if LANGULUS_FEATURE(MANAGED_REFLECTION)
-         WHEN("The GUI system is created via tokens") {
+         WHEN("The GUI system is created via its concrete token") {
             auto gui = root.CreatePartToken("GUISystem");
 
             // Update once                                              
@@ -48,8 +48,8 @@ SCENARIO("GUI creation") {
             REQUIRE(root.GetParts().GetCount() == 1);
          }
 
-         WHEN("The GUI system is created via tokens") {
-            auto gui = root.CreatePartToken("UISystem");
+         WHEN("The GUI system is created via its abstract token") {
+            auto gui = root.CreatePartToken("Things::UISystem");
 
             // Update once                                              
             root.Update({});

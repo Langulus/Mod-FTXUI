@@ -55,6 +55,7 @@ public:
    GUIEditor(GUISystem const*, Neat const&);
 
    virtual void Update(Time) {}
+   void Teardown() override;
    void Refresh();
 };
 

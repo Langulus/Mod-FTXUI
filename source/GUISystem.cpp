@@ -60,6 +60,10 @@ GUISystem::~GUISystem() {
 /// First stage destruction                                                   
 void GUISystem::Teardown() {
    mItems.Teardown();
+   if (mEditor)
+      mEditor->Teardown();
+   ProducedFrom<GUI>::Teardown();
+   Things::Part::Teardown();
 }
 
 /// Produce GUI elements in the system                                        

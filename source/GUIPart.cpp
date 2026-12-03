@@ -22,6 +22,12 @@ GUIPart::GUIPart(GUISystem const* producer, Neat const& descriptor)
    VERBOSE_GUI("Initialized");
 }
 
+/// First stage destruction
+void GUIPart::Teardown() {
+   ProducedFrom<GUISystem>::Teardown();
+   Things::Part::Teardown();
+}
+
 /// React on environmental change                                             
 void GUIPart::Refresh() {
 

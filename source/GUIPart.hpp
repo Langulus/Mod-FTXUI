@@ -23,6 +23,7 @@ public:
    GUIPart(GUISystem const*, Neat const&);
 
    virtual void Update(Time) {}
+   void Teardown() override;
    void Refresh();
 };
 

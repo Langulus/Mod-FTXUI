@@ -7,6 +7,8 @@ file(GLOB_RECURSE
 add_langulus_test(LangulusModFTXUITest
 	SOURCES			${LANGULUS_MOD_FTXUI_TEST_SOURCES}
 	LIBRARIES		Langulus
+					ftxui::dom
+					ftxui::screen
 					$<$<NOT:$<BOOL:${WIN32}>>:pthread>
 	DEPENDENCIES    LangulusModFTXUI
 )

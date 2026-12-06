@@ -24,6 +24,6 @@ public:
 
    virtual void Update(Time) {}
    void Teardown() override;
-   void Refresh();
+   void Refresh() override;
 };
 

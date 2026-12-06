@@ -14,12 +14,6 @@
 #include <ftxui/component/loop.hpp>
 #include <ftxui/screen/surface.hpp>
 
-struct ftxuisurf : ftxui::Surface {
-   auto get_pixels() -> std::vector<ftxui::Cell>& {
-      return cells_;
-   }
-};
-
 ///                                                                           
 ///   FTXUI GUI system and window interface                                   
 ///                                                                           
@@ -45,7 +39,7 @@ private:
    ftxui::Loop* mLoop {};
 
    // A backbuffer that gets filled by the renderer module              
-   ftxui::Surface& mBackbuffer;
+   mutable ftxui::Surface mBackbuffer {1, 1};
 
 public:
    GUISystem(GUI const*, Neat const&);

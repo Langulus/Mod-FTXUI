@@ -36,7 +36,7 @@ SCENARIO("Presenting an ASCII image through FTXUI") {
    image.GetView().mWidth = 2;
    image.GetView().mHeight = 1;
    image.symbols << Token {"A"} << Token {"B"};
-   image.foreground << Math::RGBAf {Colors::White} << Math::RGBAf {Colors::White};
+   image.foreground << Math::RGBAf {Colors::White} << Math::RGBAf {0.25f, 0.5f, 0.75f, 1.0f};
    image.background << Math::RGBAf {Colors::Red} << Math::RGBAf {Colors::Blue};
    ftxui::Surface surface {1, 1};
    REQUIRE(CopyImageToSurface(image, surface));
@@ -48,6 +48,8 @@ SCENARIO("Presenting an ASCII image through FTXUI") {
    REQUIRE(screen.CellAt(1, 0).character == "B");
    REQUIRE(screen.CellAt(0, 0).background_color == ftxui::Color(255, 0, 0));
    REQUIRE(screen.CellAt(1, 0).background_color == ftxui::Color(0, 0, 255));
+   CHECK(screen.CellAt(0, 0).foreground_color == ftxui::Color(255, 255, 255));
+   CHECK(screen.CellAt(1, 0).foreground_color == ftxui::Color(63, 127, 191));
 
    screen.Clear();
    image.symbols[0] = Token {"C"};

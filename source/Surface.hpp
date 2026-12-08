@@ -46,10 +46,11 @@ namespace {
       if (not colors or colors->GetCount() < 2 or not data or data->GetCount() < 1)
          return false;
 
+      const auto& fg = (*colors)[0].As<TMany<Math::RGBAf>>();
       const auto& bg = (*colors)[1].As<TMany<Math::RGBAf>>();
       const auto& symbols = (*data)[0].As<TMany<std::string_view>>();
       const size_t count = static_cast<size_t>(view.mWidth) * view.mHeight;
-      if (bg.GetCount() < count or symbols.GetCount() < count)
+      if (fg.GetCount() < count or bg.GetCount() < count or symbols.GetCount() < count)
          return false;
 
       const int width = static_cast<int>(view.mWidth);
@@ -57,22 +58,18 @@ namespace {
       if (surface.dimx() != width or surface.dimy() != height)
          surface = ftxui::Surface {width, height};
 
+      const auto rgb = [](Math::RGBAf const& color) {
+         const auto byte = [](float channel) {
+            return static_cast<uint8_t>(std::clamp(channel, 0.0f, 1.0f) * 255);
+         };
+         return ftxui::Color {byte(color.r), byte(color.g), byte(color.b)};
+      };
       size_t index = 0;
       for (int y = 0; y < height; ++y) {
          for (int x = 0; x < width; ++x, ++index) {
-            const auto& color = bg[index];
             auto& cell = surface.CellAt(x, y);
-            cell.background_color = ftxui::Color {
-               static_cast<uint8_t>(color.r * 255),
-               static_cast<uint8_t>(color.g * 255),
-               static_cast<uint8_t>(color.b * 255)
-            };
-            auto fg = static_cast<uint8_t>(
-               255 - (color.r * 0.299 + color.g * 0.587 + color.b * 0.114) * 255
-            );
-            if (fg >= 100 and fg <= 156)
-               fg -= 100;
-            cell.foreground_color = ftxui::Color {fg, fg, fg};
+            cell.background_color = rgb(bg[index]);
+            cell.foreground_color = rgb(fg[index]);
             cell.character = symbols[index];
          }
       }
